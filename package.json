@@ -83,16 +83,17 @@
     "typescript": "^4.9.5"
   },
   "overrides": {
+    "minimatch@^11.0.5": "11.0.8",
     "mocha": {
       "glob": "14.0.6",
-      "minimatch": "11.0.5"
+      "minimatch": "11.0.8"
     },
     "nyc": {
       "glob": "14.0.6"
     },
     "test-exclude": {
       "glob": "14.0.6",
-      "minimatch": "11.0.5"
+      "minimatch": "11.0.8"
     },
     "rimraf@6": {
       "glob": "14.0.6"
