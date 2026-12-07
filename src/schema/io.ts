@@ -8,8 +8,8 @@ type SchemaOptionalKeys<S> = Exclude<
         ? K
         : never
       : [undefined] extends [S[K]]
-      ? K
-      : never;
+        ? K
+        : never;
   }[keyof S],
   undefined
 >;
@@ -25,20 +25,20 @@ type SchemaKeysObject<S> = {
 export type SchemaParameters<S> = [S] extends [FunctionType]
   ? Parameters<S>
   : [S] extends [Primitive]
-  ? [S]
-  : [S] extends [RegExp]
-  ? [string]
-  : [S] extends [Array<any>] // eslint-disable-line @typescript-eslint/no-explicit-any
-  ? [
-      {
-        [K in keyof S]: SchemaParameters<S[K]>[0];
-      },
-    ]
-  : [S] extends [object] // eslint-disable-line @typescript-eslint/ban-types
-  ? [{ [K in keyof SchemaKeysObject<S>]: SchemaParameters<S[K]>[0] }]
-  : [unknown] extends [S]
-  ? [unknown]
-  : never;
+    ? [S]
+    : [S] extends [RegExp]
+      ? [string]
+      : [S] extends [Array<any>] // eslint-disable-line @typescript-eslint/no-explicit-any
+        ? [
+            {
+              [K in keyof S]: SchemaParameters<S[K]>[0];
+            },
+          ]
+        : [S] extends [object]
+          ? [{ [K in keyof SchemaKeysObject<S>]: SchemaParameters<S[K]>[0] }]
+          : [unknown] extends [S]
+            ? [unknown]
+            : never;
 
 export type SchemaInput<S> = SchemaParameters<S>[0];
 
@@ -49,8 +49,8 @@ type SchemaResolveTypeUndefinedKeys<S> = Exclude<
         ? K
         : never
       : [undefined] extends [S[K]]
-      ? K
-      : never;
+        ? K
+        : never;
   }[keyof S],
   undefined
 >;
@@ -69,36 +69,34 @@ type SchemaResolveTypeKeys<S> = {
 export type SchemaResolveType<S> = S extends FunctionType
   ? ResolvedValue<ReturnType<S>>
   : S extends Primitive
-  ? S
-  : S extends RegExp
-  ? string
-  : [S] extends [Array<any>] // eslint-disable-line @typescript-eslint/no-explicit-any
-  ? { [K in keyof S]: SchemaResolveType<S[K]> }
-  : S extends object // eslint-disable-line @typescript-eslint/ban-types
-  ? { [K in keyof SchemaResolveTypeKeys<S>]: SchemaResolveType<S[K]> }
-  : unknown extends S
-  ? unknown
-  : never;
+    ? S
+    : S extends RegExp
+      ? string
+      : [S] extends [Array<any>] // eslint-disable-line @typescript-eslint/no-explicit-any
+        ? { [K in keyof S]: SchemaResolveType<S[K]> }
+        : S extends object
+          ? { [K in keyof SchemaResolveTypeKeys<S>]: SchemaResolveType<S[K]> }
+          : unknown extends S
+            ? unknown
+            : never;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type RemoveAsync<T> = T extends PromiseLike<any> ? never : T;
 
 type IsSchemaAsync<S> = S extends FunctionType
   ? IsAsync<ReturnType<S>>
-  : S extends object // eslint-disable-line @typescript-eslint/ban-types
-  ? S extends RegExp
-    ? false
-    : { [K in keyof S]: IsSchemaAsync<S[K]> }[keyof S]
-  : IsAsync<S>;
+  : S extends object
+    ? S extends RegExp
+      ? false
+      : { [K in keyof S]: IsSchemaAsync<S[K]> }[keyof S]
+    : IsAsync<S>;
 
-export type SchemaReturnType<
-  S,
-  R = SchemaResolveType<S>,
-> = unknown extends IsSchemaAsync<S>
-  ? PromiseLike<R> | R
-  : true extends IsSchemaAsync<S>
-  ? PromiseLike<R>
-  : R;
+export type SchemaReturnType<S, R = SchemaResolveType<S>> =
+  unknown extends IsSchemaAsync<S>
+    ? PromiseLike<R> | R
+    : true extends IsSchemaAsync<S>
+      ? PromiseLike<R>
+      : R;
 
 export type SchemaValidatorFunction<S> = FunctionType<
   SchemaReturnType<S>,
@@ -110,9 +108,9 @@ export type MergeSchemaParameters<P extends FunctionParameters> = [P] extends [
 ]
   ? [never]
   : [P] extends [[]]
-  ? []
-  : [P] extends [[unknown]]
-  ? [P[0]]
-  : [P] extends [[unknown?]]
-  ? [P[0]?]
-  : P;
+    ? []
+    : [P] extends [[unknown]]
+      ? [P[0]]
+      : [P] extends [[unknown?]]
+        ? [P[0]?]
+        : P;

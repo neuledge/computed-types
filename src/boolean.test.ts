@@ -16,7 +16,7 @@ describe('boolean', () => {
     const res = boolean(true);
     typeCheck<typeof res, boolean>('ok');
 
-    assert.equal(boolean(true), true);
+    assert.equal(res, true);
     assert.equal(boolean(false), false);
 
     assert.throws(() => boolean('true' as any), ValidationError);
@@ -36,7 +36,7 @@ describe('boolean', () => {
     typeCheck<ReturnType<typeof trueType>, true>('ok');
     typeCheck<Parameters<typeof trueType>, [boolean]>('ok');
 
-    assert.equal(boolean.equals(true)(true), true);
+    assert.equal(trueType(true), true);
     assert.equal(boolean.equals(false)(false), false);
 
     assert.throws(() => boolean.equals(true)(false), ValidationError);

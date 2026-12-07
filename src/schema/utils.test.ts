@@ -4,8 +4,8 @@ import { typeCheck, deepConcat, RecursiveMerge } from './utils';
 import { ValidationError } from './errors';
 
 /* eslint-disable
- @typescript-eslint/no-explicit-any,@typescript-eslint/no-empty-function,
- @typescript-eslint/no-unused-vars,@typescript-eslint/ban-types */
+ @typescript-eslint/no-explicit-any,
+ @typescript-eslint/no-unused-vars,@typescript-eslint/no-empty-object-type */
 
 describe('schema/utils', () => {
   describe('typeCheck', () => {

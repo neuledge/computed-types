@@ -18,12 +18,17 @@ type EqualReformat<T> = T extends FunctionType
       EqualReformat<Parameters<T>>,
     ]
   : T extends readonly unknown[]
-  ? ['$$Array$$', EqualReformatTuple<T>, T['length'], EqualReformat<T[number]>]
-  : T extends object // eslint-disable-line @typescript-eslint/ban-types
-  ? {
-      [K in keyof T]: EqualReformat<T[K]>;
-    }
-  : IfAny<T, never, T>;
+    ? [
+        '$$Array$$',
+        EqualReformatTuple<T>,
+        T['length'],
+        EqualReformat<T[number]>,
+      ]
+    : T extends object
+      ? {
+          [K in keyof T]: EqualReformat<T[K]>;
+        }
+      : IfAny<T, never, T>;
 
 type IfEqual<T, R, Y, N> = [R] extends [T] ? ([T] extends [R] ? Y : N) : N;
 
@@ -39,19 +44,12 @@ type IfDeepEqual<T, R, Y, N> = IfEqual<
 export type ObjectProperty = string | number | symbol;
 
 export type Primitive =
-  | string
-  | number
-  | symbol
-  | boolean
-  | null
-  | undefined
-  | void
-  | bigint;
+  string | number | symbol | boolean | null | undefined | void | bigint;
 
 export type Typeof = {
   string: string;
   number: number;
-  object: object; // eslint-disable-line @typescript-eslint/ban-types
+  object: object;
   boolean: boolean;
   symbol: symbol;
   bigint: bigint;
@@ -67,31 +65,33 @@ export type ResolvedValue<T> =
   // do not escape T to [T] to support `number | Promise<string>`
   T extends PromiseLike<infer R> ? R : T;
 
-export type IsAsync<S> = ResolvedValue<S> extends S
-  ? unknown extends S
-    ? unknown
-    : false
-  : RemoveAsync<S> extends never
-  ? true
-  : unknown;
+export type IsAsync<S> =
+  ResolvedValue<S> extends S
+    ? unknown extends S
+      ? unknown
+      : false
+    : RemoveAsync<S> extends never
+      ? true
+      : unknown;
 
-export type MaybeAsync<T, V> = unknown extends IsAsync<T>
-  ? PromiseLike<V> | V
-  : true extends IsAsync<T>
-  ? PromiseLike<V>
-  : V;
+export type MaybeAsync<T, V> =
+  unknown extends IsAsync<T>
+    ? PromiseLike<V> | V
+    : true extends IsAsync<T>
+      ? PromiseLike<V>
+      : V;
 
 export type RecursiveMerge<T> = [T] extends [Primitive]
   ? T
   : [T] extends [[unknown]]
-  ? [RecursiveMerge<T[0]>]
-  : [T] extends [[unknown?]]
-  ? [RecursiveMerge<T[0]>?]
-  : [T] extends [object] // eslint-disable-line @typescript-eslint/ban-types
-  ? {
-      [K in keyof T]: RecursiveMerge<T[K]>;
-    }
-  : T;
+    ? [RecursiveMerge<T[0]>]
+    : [T] extends [[unknown?]]
+      ? [RecursiveMerge<T[0]>?]
+      : [T] extends [object]
+        ? {
+            [K in keyof T]: RecursiveMerge<T[K]>;
+          }
+        : T;
 
 // export type RequiredKeys<T> = {
 //   [k in keyof T]-?: undefined extends T[k] ? never : k;

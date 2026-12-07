@@ -6,8 +6,6 @@ import { Primitive } from './utils';
 
 use(chaiAsPromised);
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 describe('schema/switch', () => {
   describe('findSwitchKey', () => {
     it('should not find on once candidate', () => {

@@ -195,9 +195,8 @@ describe('schema', () => {
     });
 
     it('async', async () => {
-      const validator = compiler(
-        (x: number): PromiseLike<number> =>
-          x >= 0 ? Promise.resolve(x + 1) : Promise.reject(x),
+      const validator = compiler((x: number): PromiseLike<number> =>
+        x >= 0 ? Promise.resolve(x + 1) : Promise.reject(x),
       );
       typeCheck<typeof validator, (x: number) => PromiseLike<number>>('ok');
       typeCheck<typeof validator, (x: string) => PromiseLike<number>>(

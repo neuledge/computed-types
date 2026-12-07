@@ -3,8 +3,6 @@ import { assert } from 'chai';
 import { typeCheck } from './schema/utils';
 import Schema, { Type, string, number, array, unknown } from './';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 describe('README', () => {
   it('Usage', () => {
     const UserSchema = Schema({
