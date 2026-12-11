@@ -2,9 +2,7 @@ import { FunctionParameters } from './FunctionType';
 import { ObjectProperty } from './utils';
 
 export type ErrorLike<P extends FunctionParameters = never> =
-  | string
-  | ValidationError
-  | ((...args: P) => string | ValidationError);
+  string | ValidationError | ((...args: P) => string | ValidationError);
 
 export type ObjectPath = ObjectProperty[];
 

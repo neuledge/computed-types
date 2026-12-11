@@ -9,7 +9,7 @@ import { ValidationError } from './errors';
 
 use(chaiAsPromised);
 
-/* eslint-disable @typescript-eslint/no-explicit-any,@typescript-eslint/ban-types */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 describe('schema/logic', () => {
   describe('either', () => {

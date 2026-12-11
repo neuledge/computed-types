@@ -101,7 +101,7 @@ export function error<R, P extends FunctionParameters>(
       return res.then(null, (): never => {
         throw toError(err, ...args);
       }) as unknown as R;
-    } catch (e) {
+    } catch {
       throw toError(err, ...args);
     }
   };

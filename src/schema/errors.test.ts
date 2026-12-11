@@ -5,8 +5,6 @@ import { ValidationError } from './errors';
 
 use(chaiAsPromised);
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 describe('schema', () => {
   describe('errors', () => {
     describe('ValidationError', () => {

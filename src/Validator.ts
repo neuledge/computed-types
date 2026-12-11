@@ -90,8 +90,8 @@ export default class Validator<F extends FunctionType> {
     const Class = (this as any).constructor;
     const { validator } = this;
 
-    return new Class(
-      (...args: P0): ReturnType<F> => validator(...fn(...args)),
+    return new Class((...args: P0): ReturnType<F> =>
+      validator(...fn(...args)),
     ).proxy();
   }
 

@@ -142,6 +142,7 @@ describe('Schema', () => {
         { id: 1 as const },
         { id: 2 as const, data: string.optional() },
       );
+      assert.isFunction(A);
       type AInputs = SchemaParameters<typeof A>;
 
       typeCheck<AInputs, [{ id: 1 } | { id: 2; data?: string | null }]>('ok');

@@ -32,7 +32,7 @@ describe('Validator', () => {
       const res = positiveNumber(1);
       typeCheck<typeof res, number>('ok');
 
-      assert.equal(positiveNumber(1), 1);
+      assert.equal(res, 1);
       assert.equal(positiveNumber(100), 100);
 
       assert.throws(() => positiveNumber(0), RangeError);
@@ -94,9 +94,11 @@ describe('Validator', () => {
       const val = positiveNumber.equals(5);
       typeCheck<ReturnType<typeof val>, 5>('ok');
       typeCheck<Parameters<typeof val>, [number]>('ok');
+      assert.equal(val(5), 5);
 
       const res = positiveNumber.equals(5)(5 as 3);
       typeCheck<typeof res, 5>('ok');
+      assert.equal(res, 5);
 
       assert.equal(positiveNumber.equals(4)(4), 4);
 
@@ -269,7 +271,7 @@ describe('Validator', () => {
 
       assert.equal(validator('yes'), 'yes');
       assert.equal(validator('no'), 'no');
-      assert.match(validator('random'), /^(yes|no)$/);
+      assert.match(res, /^(yes|no)$/);
     });
   });
 

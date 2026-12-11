@@ -7,7 +7,7 @@ import {
   SchemaValidatorFunction,
 } from './io';
 
-/* eslint-disable @typescript-eslint/no-explicit-any,@typescript-eslint/ban-types */
+/* eslint-disable @typescript-eslint/no-explicit-any,@typescript-eslint/no-empty-object-type */
 
 describe('schema/io', () => {
   describe('SchemaParameters', () => {
