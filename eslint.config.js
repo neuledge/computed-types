@@ -6,9 +6,4 @@ const compat = new FlatCompat({
   recommendedConfig: js.configs.recommended,
 });
 
-module.exports = [
-  ...compat.extends('./.eslintrc'),
-  {
-    files: ['**/*.ts'],
-  },
-];
+module.exports = [...compat.extends('./.eslintrc')];
