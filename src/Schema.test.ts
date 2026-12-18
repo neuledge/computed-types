@@ -189,8 +189,8 @@ describe('Schema', () => {
       assert.equal(validator(1), 1);
       assert.equal(validator(2), 2);
 
-      assert.throw(() => validator(3), ValidationError);
-      assert.throw(() => validator(-1), ValidationError);
+      assert.throw(() => validator(3 as Numbers), ValidationError);
+      assert.throw(() => validator(-1 as Numbers), ValidationError);
       assert.throw(() => validator('1' as any), ValidationError);
     });
 
