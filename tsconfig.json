@@ -5,6 +5,7 @@
     "resolveJsonModule": true,
     "declaration": true,
     "outDir": "./lib",
+    "rootDir": "./src",
     "strict": true,
     "typeRoots": [
       "./types",
