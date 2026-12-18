@@ -57,7 +57,7 @@ export function toPathErrors(
   errorLike: ErrorLike,
   path: ObjectPath,
 ): PathError[] {
-  const error = toError(errorLike);
+  const error = toError(errorLike as ErrorLike<FunctionParameters>);
 
   if (Array.isArray(error.path)) {
     path = error.path;
