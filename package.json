@@ -91,18 +91,18 @@
   "overrides": {
     "minimatch@^11.0.5": "11.0.10",
     "mocha": {
-      "glob": "14.0.6",
+      "glob": "14.0.9",
       "minimatch": "11.0.10"
     },
     "nyc": {
-      "glob": "14.0.6"
+      "glob": "14.0.9"
     },
     "test-exclude": {
-      "glob": "14.0.6",
+      "glob": "14.0.9",
       "minimatch": "11.0.10"
     },
     "rimraf@6": {
-      "glob": "14.0.6"
+      "glob": "14.0.9"
     }
   },
   "lint-staged": {
