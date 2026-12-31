@@ -89,17 +89,17 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "overrides": {
-    "minimatch@^11.0.5": "11.0.12",
+    "minimatch@^11.0.5": "11.0.25",
     "mocha": {
       "glob": "14.0.9",
-      "minimatch": "11.0.12"
+      "minimatch": "11.0.25"
     },
     "nyc": {
       "glob": "14.0.9"
     },
     "test-exclude": {
       "glob": "14.0.9",
-      "minimatch": "11.0.12"
+      "minimatch": "11.0.25"
     },
     "rimraf@6": {
       "glob": "14.0.9"
